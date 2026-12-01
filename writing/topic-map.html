@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Writing Task 2 — Essay Topic Map | Kiran Makkar</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --card: #ffffff;
+    --border: #e5e3dd;
+    --border-strong: #c8c5bc;
+    --text: #1a1916;
+    --muted: #6b6860;
+    --faint: #9a9890;
+    --accent: #2c5f8a;
+    --accent-bg: #eaf2fa;
+    --accent-border: #b8d4ed;
+    --green: #1a6b45;
+    --green-bg: #e8f5ee;
+    --amber: #7a4d0a;
+    --amber-bg: #fdf3e3;
+    --red: #8a2020;
+    --red-bg: #faeaea;
+    --purple: #5a2d8a;
+    --purple-bg: #f0eafa;
+    --teal: #0f6b5a;
+    --teal-bg: #e4f5f1;
+    --coral: #8a3820;
+    --coral-bg: #faeee8;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 8px rgba(0,0,0,0.04);
+    --shadow-hover: 0 4px 16px rgba(0,0,0,0.1), 0 1px 4px rgba(0,0,0,0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --card: #1e1d1a;
+      --border: #2e2d29;
+      --border-strong: #3e3d38;
+      --text: #e8e6e0;
+      --muted: #908e86;
+      --faint: #5a5955;
+      --accent: #5b9fd4;
+      --accent-bg: #1a2f45;
+      --accent-border: #2a4a6a;
+      --green: #4aaa78;
+      --green-bg: #112b1e;
+      --amber: #d4943a;
+      --amber-bg: #2a1f0a;
+      --red: #d46060;
+      --red-bg: #2a1010;
+      --purple: #a07ad4;
+      --purple-bg: #1e1030;
+      --teal: #4abfa8;
+      --teal-bg: #0e2420;
+      --coral: #d4806a;
+      --coral-bg: #2a1510;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .home-link { font-size: 11.5px; color: var(--accent); text-decoration: none; }
+  .home-link:hover { text-decoration: underline; }
+  .site-header h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .header-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 500; padding: 3px 9px; border-radius: 20px; border: 1px solid; }
+  .pill-blue { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+  .pill-green { background: var(--green-bg); color: var(--green); border-color: #a8d8be; }
+  .pill-amber { background: var(--amber-bg); color: var(--amber); border-color: #e2c07a; }
+
+  /* ── Stats bar ── */
+  .stats-bar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .stat { text-align: center; }
+  .stat-n { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-divider { width: 1px; height: 32px; background: var(--border); }
+
+  /* ── Controls ── */
+  .controls {
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-wrap { position: relative; flex: 1 1 220px; max-width: 360px; }
+  .search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+  .search-input {
+    width: 100%;
+    padding: 7px 12px 7px 34px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(44,95,138,0.12); }
+  .search-input::placeholder { color: var(--faint); }
+  .btn-group { display: flex; gap: 4px; flex-wrap: wrap; }
+  .btn {
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .12s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-group-label { font-size: 11.5px; color: var(--faint); font-weight: 500; align-self: center; }
+  .separator { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+
+  /* ── Type key ── */
+  .priority-key {
+    padding: 0 1.5rem 0.75rem;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pkey-label { font-size: 11.5px; color: var(--faint); font-weight: 500; }
+  .pkey-item { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); }
+  .pkey-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* ── Grid ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+    padding: 0 1.5rem 2rem;
+  }
+
+  /* ── Superclass card ── */
+  .super-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow .15s, transform .12s;
+    box-shadow: var(--shadow);
+  }
+  .super-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+  .super-card.hidden { display: none; }
+
+  .card-header {
+    padding: 14px 16px 12px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    user-select: none;
+  }
+  .card-emoji {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .card-header-text { flex: 1; min-width: 0; }
+  .card-title { font-size: 14px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .card-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .badge-total { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+  .expand-icon {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform .2s, background .12s;
+    color: var(--faint);
+    font-size: 12px;
+  }
+  .super-card.expanded .expand-icon { transform: rotate(180deg); background: var(--bg); }
+
+  /* ── Topics area ── */
+  .sub-area {
+    display: none;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
+  .super-card.expanded .sub-area { display: flex; }
+
+  .topics { padding: 8px 16px 10px; }
+  .topic-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+    transition: background .1s;
+    border-radius: 4px;
+  }
+  .topic-row:last-child { border-bottom: none; }
+  .topic-row:hover { background: var(--bg); margin: 0 -4px; padding-left: 4px; padding-right: 4px; }
+  .topic-num { font-size: 10px; color: var(--faint); flex-shrink: 0; margin-top: 3px; min-width: 22px; }
+  .topic-body { flex: 1; min-width: 0; }
+  .topic-text { color: var(--text); line-height: 1.45; display: block; margin-bottom: 3px; }
+  .topic-tags { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .topic-type {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    letter-spacing: 0.01em;
+  }
+  .type-agree { background: var(--accent-bg); color: var(--accent); }
+  .type-discuss { background: var(--purple-bg); color: var(--purple); }
+  .type-problem { background: var(--red-bg); color: var(--red); }
+  .type-advantage { background: var(--green-bg); color: var(--green); }
+  .type-positive { background: var(--teal-bg); color: var(--teal); }
+  .type-direct { background: var(--amber-bg); color: var(--amber); }
+  .type-other { background: var(--coral-bg); color: var(--coral); }
+  .topic-date { font-size: 10px; color: var(--faint); }
+
+  /* ── No results ── */
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    font-size: 12px;
+    color: var(--faint);
+    text-align: center;
+  }
+
+  /* ── Expand all button ── */
+  .expand-all-btn {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .12s;
+    white-space: nowrap;
+    margin-left: auto;
+  }
+  .expand-all-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Highlight ── */
+  mark { background: #fef3c7; color: inherit; border-radius: 2px; padding: 0 1px; }
+  @media (prefers-color-scheme: dark) { mark { background: #4a3a10; } }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .site-header { height: auto; padding: 10px 1rem; flex-wrap: wrap; }
+    .stats-bar { padding: 0.75rem 1rem; gap: 1rem; }
+    .controls { padding: 0.75rem 1rem; }
+    .priority-key { padding: 0 1rem 0.5rem; }
+    .grid { padding: 0 1rem 2rem; gap: 10px; }
+    .stat-divider { display: none; }
+    .separator { display: none; }
+  }
+
+  /* ── Print ── */
+  @media print {
+    .super-card.expanded .sub-area, .sub-area { display: flex !important; }
+    .controls, .priority-key, .stats-bar .expand-all-btn { display: none; }
+    .super-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    body { background: white; color: black; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <a href="./" class="home-link">← Writing section</a>
+    <h1>IELTS Writing Task 2 — Essay Topic Map</h1>
+    <div class="header-sub">Dr. Kiranpreet Kaur Makkar — Academic Essays From Past Exams</div>
+  </div>
+  <div class="header-right">
+    <span class="pill pill-blue" id="pillTotal">247 essays</span>
+    <span class="pill pill-green" id="pillCats">15 categories</span>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n" id="statTotal">247</div><div class="stat-label">Total essays</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-n" id="statCats">15</div><div class="stat-label">Categories</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-n" id="statDated">~40</div><div class="stat-label">Recent exam dates</div></div>
+</div>
+
+<div class="controls">
+  <div class="search-wrap">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input class="search-input" type="search" id="searchInput" placeholder="Search essay topics…" autocomplete="off">
+  </div>
+  <div class="separator"></div>
+  <span class="btn-group-label">Type</span>
+  <div class="btn-group" id="filterGroup">
+    <button class="btn active" data-filter="all">All</button>
+    <button class="btn" data-filter="agree">Agree/Disagree</button>
+    <button class="btn" data-filter="discuss">Discuss</button>
+    <button class="btn" data-filter="problem">Problem/Solution</button>
+    <button class="btn" data-filter="advantage">Adv/Disadv</button>
+    <button class="btn" data-filter="positive">Positive/Negative</button>
+    <button class="btn" data-filter="direct">Direct question</button>
+  </div>
+  <div class="separator"></div>
+  <button class="expand-all-btn" id="expandAllBtn">Expand all</button>
+</div>
+
+<div class="priority-key">
+  <span class="pkey-label">Legend:</span>
+  <span class="pkey-item"><span class="pkey-dot" style="background:var(--accent)"></span>Agree/Disagree</span>
+  <span class="pkey-item"><span class="pkey-dot" style="background:var(--purple)"></span>Discuss</span>
+  <span class="pkey-item"><span class="pkey-dot" style="background:var(--red)"></span>Problem/Solution</span>
+  <span class="pkey-item"><span class="pkey-dot" style="background:var(--green)"></span>Advantages/Disadv.</span>
+  <span class="pkey-item"><span class="pkey-dot" style="background:var(--teal)"></span>Positive/Negative dev.</span>
+  <span class="pkey-item"><span class="pkey-dot" style="background:var(--amber)"></span>Direct question</span>
+  <span class="pkey-item"><span class="pkey-dot" style="background:var(--coral)"></span>Other (reasons/cause/effect)</span>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  Works offline · Print-friendly · Dark mode auto-detects · Dr. Kiranpreet Kaur Makkar · Writing Task 2 essay index
+</footer>
+
+<script>
+const DATA = [
+  {
+    title: "Job & Career",
+    emoji: "\ud83d\udcbc",
+    bg: "#E6F1FB",
+    topics: [
+      {num:1, text:"Interview vs. other methods for hiring", type:"Agree/Disagree"},
+      {num:2, text:"Social skills as important as qualifications", type:"Agree/Disagree"},
+      {num:3, text:"More importance given to qualifications than personal traits while hiring", type:"Positive or negative development"},
+      {num:4, text:"Young adults doing unpaid community work", type:"Are advantages more than disadvantages"},
+      {num:5, text:"Older people have to compete with younger people at the workplace", type:"Problem/Solution"},
+      {num:6, text:"Young people hold important government positions \u2014 good or unsuitable?", type:"Discuss"},
+      {num:7, text:"Retirement age should be extended (agree)", type:"Agree/Disagree", date:"12/1/19"},
+      {num:8, text:"Retirement age should be extended (disagree)", type:"Agree/Disagree", date:"12/1/19"},
+      {num:9, text:"There should be a limit on salaries", type:"Agree/Disagree"},
+      {num:10, text:"A fat pay packet for senior management is a good thing", type:"Agree/Disagree"},
+      {num:11, text:"Leaders/directors are often older people \u2014 young people can lead too", type:"Agree/Disagree"},
+      {num:12, text:"Maternity leave", type:"Are advantages more than disadvantages"},
+      {num:13, text:"Women in the army and police jobs", type:"Discuss", date:"26/1/19"},
+      {num:14, text:"Should a person do one job or change jobs?", type:"Discuss"},
+      {num:15, text:"Why people don't do one job for life; how to prepare for future work", type:"Direct question"},
+      {num:16, text:"Employees lack basic interpersonal/teamwork skills", type:"Problem/Solution"},
+      {num:17, text:"Working from home benefits only the employee, not the employer", type:"Agree/Disagree"},
+      {num:18, text:"Is money the most important criterion for work?", type:"Agree/Disagree"},
+      {num:19, text:"Working in multinational organisations is the best way to learn other cultures", type:"Agree/Disagree"},
+      {num:20, text:"Should companies prioritise employees or customers?", type:"Discuss"},
+      {num:21, text:"Should young adults volunteer in their community or be paid for it?", type:"Discuss"},
+      {num:22, text:"Long working hours are good for the economy but harm society", type:"Agree/Disagree"},
+      {num:23, text:"Companies should close some days a week to save energy", type:"Are advantages more than disadvantages"},
+      {num:24, text:"Given a free choice, most people would choose not to work", type:"Agree/Disagree"},
+      {num:25, text:"Job satisfaction vs. job security", type:"Discuss"},
+      {num:26, text:"Should young people freely choose their job, or be realistic?", type:"Discuss"},
+      {num:27, text:"Factors contributing to job satisfaction; how realistic is it?", type:"Direct question"},
+      {num:28, text:"Should new teachers/doctors work in rural areas for a few years, or choose freely?", type:"Discuss"},
+      {num:29, text:"Temporary jobs", type:"Are advantages more than disadvantages"},
+      {num:30, text:"People change career and place of residence several times in life", type:"Positive or negative development"},
+      {num:434, text:"An increasing number of people change career during their working life. Reasons?", type:"Reasons and Positive/Negative", date:"10/10/19"},
+      {num:435, text:"In some countries lifestyles are changing rapidly, affecting family relationships", type:"Are advantages more than disadvantages", date:"19/10/19"},
+      {num:440, text:"Employers should give staff at least four weeks' holiday a year", type:"Agree/Disagree"},
+      {num:441, text:"Increased workplace technology helps young people's job prospects but hurts older workers'", type:"Agree/Disagree"},
+      {num:442, text:"Replace parks/gardens near city centres with apartments for commuters to cut travel time", type:"Agree/Disagree"},
+    ]
+  },
+  {
+    title: "Education",
+    emoji: "\ud83c\udf93",
+    bg: "#EEEDFE",
+    topics: [
+      {num:59, text:"Small classes vs. big classes for language students", type:"Discuss"},
+      {num:60, text:"A foreign language should not be mandatory at school", type:"Agree/Disagree"},
+      {num:61, text:"Teaching a foreign language to primary students is essential", type:"Are advantages more than disadvantages"},
+      {num:62, text:"Should governments fund saving languages with few speakers, or is it a waste?", type:"Discuss"},
+      {num:63, text:"We should invent a new language for international communication", type:"Are advantages more than disadvantages"},
+      {num:64, text:"To learn a language well, we should also learn the country's culture and lifestyle", type:"Agree/Disagree"},
+      {num:65, text:"Some languages are spreading while others rapidly decline", type:"Positive or negative development"},
+      {num:66, text:"Fast food chains and supermarkets fund schools to promote their products", type:"Positive or negative development"},
+      {num:67, text:"Distance learning can't match attending college or university", type:"Agree/Disagree"},
+      {num:68, text:"Once school starts, teachers influence children more than parents do", type:"Agree/Disagree"},
+      {num:69, text:"Gap year", type:"Are advantages more than disadvantages", date:"23/3/19"},
+      {num:70, text:"In a gap year, is working better than travelling?", type:"Discuss"},
+      {num:71, text:"Online information access makes libraries unnecessary", type:"Agree/Disagree"},
+      {num:72, text:"Public libraries should provide books, not expensive hi-tech media", type:"Agree/Disagree"},
+      {num:73, text:"Should government establish free libraries in every town, or is it a waste of money?", type:"Discuss"},
+      {num:74, text:"Mathematics and philosophy should be optional, not compulsory", type:"Agree/Disagree"},
+      {num:75, text:"International student exchange benefits all school students", type:"Are advantages more than disadvantages", date:"1/6/19"},
+      {num:76, text:"Teachers are better than the internet or TV", type:"Agree/Disagree"},
+      {num:77, text:"Where are computers more important than teachers, and vice versa?", type:"Direct question"},
+      {num:78, text:"Teachers are not as important as before", type:"Agree/Disagree"},
+      {num:79, text:"With modern education technology, there's no need to attend lectures", type:"Agree/Disagree"},
+      {num:80, text:"Are computers and the internet better than schools and teachers?", type:"Discuss"},
+      {num:81, text:"What are the main functions of a university?", type:"Direct question"},
+      {num:82, text:"Government should make university education free for everyone", type:"Agree/Disagree"},
+      {num:83, text:"Students should pay their full university fees", type:"Agree/Disagree"},
+      {num:84, text:"Higher education can be funded in three ways", type:"Direct question"},
+      {num:85, text:"Universities should make it easier for poor students to study", type:"Agree/Disagree"},
+      {num:86, text:"Rote learning's role in education systems", type:"Are advantages more than disadvantages"},
+      {num:87, text:"Should students evaluate/criticize teachers, or will it harm classroom respect?", type:"Discuss"},
+      {num:88, text:"Should schools reward top results or reward improvement?", type:"Discuss"},
+      {num:89, text:"Studying literature builds character, or is a waste of time", type:"Discuss"},
+      {num:90, text:"Children should take lessons outside the classroom", type:"Agree/Disagree"},
+      {num:91, text:"Homeschooling vs. going to school", type:"Discuss"},
+      {num:92, text:"Adults don't need classroom education; self-study is better", type:"Agree/Disagree"},
+      {num:93, text:"Should performing arts courses be government-funded, or funded another way?", type:"Discuss"},
+      {num:94, text:"More people compete for university places. Why?", type:"Positive or negative development"},
+      {num:95, text:"Learning local history matters more than world history for schoolchildren", type:"Agree/Disagree"},
+      {num:96, text:"Schools should stream pupils by ability, or mix abilities together", type:"Discuss", date:"22/6/19"},
+      {num:97, text:"Schools should turn children into good citizens/workers rather than benefit individuals", type:"Agree/Disagree"},
+      {num:98, text:"University students living away from home", type:"Are advantages more than disadvantages"},
+      {num:99, text:"Fund scientific research over less useful subjects", type:"Agree/Disagree"},
+      {num:100, text:"Not enough students choose science subjects. Why? Effects?", type:"Cause/Effects"},
+      {num:101, text:"Rural children should get teachers, or computers/internet instead", type:"Discuss"},
+      {num:102, text:"Six years of free education is the best way to remove poverty", type:"Agree/Disagree"},
+      {num:103, text:"Primary education is enough to solve unemployment, or secondary is necessary", type:"Discuss"},
+      {num:104, text:"Government should decide university subjects, or students choose freely", type:"Discuss"},
+      {num:105, text:"What should education consist of for individuals and society?", type:"Direct question"},
+      {num:106, text:"Children should learn to read with online materials, or printed materials", type:"Discuss"},
+      {num:107, text:"Schools should drop books for film/TV/computers", type:"Agree/Disagree", date:"12/10/19"},
+      {num:108, text:"Everyone should stay in school until 18", type:"Agree/Disagree"},
+      {num:109, text:"Group study vs. solo study \u2014 benefits and effectiveness", type:"Direct question", date:"4/5/19"},
+      {num:110, text:"Students should learn practical courses like computing, or more theory", type:"Discuss"},
+      {num:111, text:"Traditional teacher-student classroom teaching won't exist by 2050", type:"Agree/Disagree"},
+      {num:112, text:"Students are pushed to work hard when young", type:"Positive or negative development"},
+      {num:113, text:"Which school subject is most/least important?", type:"Direct question"},
+      {num:114, text:"Universities should admit equal numbers of men and women in every subject", type:"Agree/Disagree"},
+      {num:115, text:"Full-time students spend too much time studying and should do other activities", type:"Agree/Disagree"},
+      {num:116, text:"Many school-leavers hold a negative attitude towards learning", type:"Problem/Solution"},
+      {num:117, text:"Government decides subjects/content; teachers should choose instead", type:"Agree/Disagree"},
+      {num:118, text:"Sending children to boarding school is becoming more popular. Why?", type:"Positive or negative development"},
+      {num:119, text:"Secondary students should study international news, or it's a waste of school time", type:"Discuss"},
+      {num:120, text:"Girls choose arts, boys choose science \u2014 why, and should it change?", type:"Reasons and direct question"},
+      {num:121, text:"Do students benefit from private secondary schools?", type:"Discuss"},
+      {num:122, text:"More students go abroad for higher education", type:"Are advantages more than disadvantages", date:"13/4/19"},
+      {num:123, text:"Children struggle to concentrate at school. Reasons? Solutions?", type:"Problem/Solution"},
+      {num:124, text:"More money should go to free-time activities than education", type:"Agree/Disagree"},
+      {num:125, text:"Providing university education to a high proportion of young people is neither possible nor useful", type:"Agree/Disagree"},
+      {num:126, text:"Sport/exercise classes are being replaced with academic subjects. Why, and effects?", type:"Reasons and direct question"},
+      {num:127, text:"A fourth core skill \u2014 computing \u2014 should join reading, writing and maths", type:"Agree/Disagree"},
+      {num:128, text:"Since computers translate languages well, learning foreign languages is a waste of time", type:"Agree/Disagree"},
+      {num:129, text:"Children who learn well from TV should be encouraged to watch it at home and school", type:"Agree/Disagree"},
+      {num:130, text:"Schools should teach job skills instead of traditional subjects like history", type:"Agree/Disagree"},
+      {num:131, text:"Schools should focus on academic classes; music and sport are not useful", type:"Agree/Disagree"},
+      {num:132, text:"The traditional skill of letter-writing will disappear. How important is it?", type:"Agree/Disagree / Direct question"},
+      {num:133, text:"Reading stories from books is better for children than TV or computer games", type:"Agree/Disagree", date:"18/7/19"},
+    ]
+  },
+  {
+    title: "Environment",
+    emoji: "\ud83c\udf0d",
+    bg: "#E8F5EE",
+    topics: [
+      {num:134, text:"Protecting the environment is only possible at an international level", type:"Agree/Disagree"},
+      {num:135, text:"Protecting the environment matters, but people make no effort. Why? Solutions?", type:"Reasons/Solutions"},
+      {num:136, text:"Environmental problems are too big for individuals, or individuals can act with government help", type:"Discuss"},
+      {num:137, text:"Why have global efforts to save the environment failed?", type:"Problem/Solution"},
+      {num:138, text:"Alternative version of the essay above", type:"\u2014"},
+      {num:139, text:"Is industrial growth necessary to solve poverty, or does it cause poverty?", type:"Discuss"},
+      {num:140, text:"Is economic development necessary to reduce poverty, or should it stop to protect the environment?", type:"Discuss", date:"14/2/19"},
+      {num:141, text:"Governments should focus on reducing pollution and housing problems to prevent illness", type:"Agree/Disagree"},
+      {num:142, text:"Raising fuel prices is the best way to solve environmental problems", type:"Agree/Disagree"},
+      {num:143, text:"Natural resources like oil, forests and fresh water are being used up too fast", type:"Problem/Solution"},
+      {num:144, text:"Companies and individuals \u2014 not governments \u2014 should pay for pollution", type:"Agree/Disagree"},
+      {num:145, text:"Technology causes environmental problems; the fix is simpler living, or technology can solve it", type:"Discuss"},
+      {num:146, text:"Most countries don't recycle waste like paper, glass and aluminium. Why?", type:"Reasons/Solutions"},
+      {num:147, text:"Noise levels should be strictly controlled, or people should be free to make noise", type:"Discuss"},
+      {num:148, text:"Some cities impose a congestion tax during rush hour", type:"Positive or negative development"},
+      {num:149, text:"We should adapt to climate change rather than try to prevent it", type:"Agree/Disagree"},
+      {num:150, text:"Preventing environmental damage is politicians' job, not individuals'", type:"Agree/Disagree"},
+      {num:151, text:"Household waste like food packaging keeps increasing", type:"Reasons/Solutions"},
+      {num:152, text:"Some countries encourage alternative energy sources", type:"Positive or negative development"},
+      {num:153, text:"Nuclear energy is the better choice to meet rising demand", type:"Direct question"},
+      {num:154, text:"The international community must act now to cut fossil fuel use", type:"Agree/Disagree"},
+      {num:155, text:"Government should strictly control fresh water supply, or people should use as much as they want", type:"Discuss"},
+      {num:156, text:"International cooperation mainly benefits the environment, or world business", type:"Discuss"},
+      {num:157, text:"Rising oil/gas demand means drilling in remote areas (against drilling)", type:"Are advantages more than disadvantages"},
+      {num:158, text:"Same topic \u2014 arguing for drilling", type:"Are advantages more than disadvantages"},
+      {num:159, text:"Vehicle-free days \u2014 private cars banned, public transport allowed", type:"Are advantages more than disadvantages"},
+      {num:160, text:"People throw away old things instead of repairing when buying new. Why? Effects?", type:"Cause/Effect"},
+      {num:161, text:"We have become a 'throw-away' culture", type:"Agree/Disagree, Solutions"},
+      {num:162, text:"Free 24/7 public transport would solve traffic congestion", type:"Agree/Disagree"},
+      {num:163, text:"Some countries spend heavily on making cycling easier. Why? Best solution?", type:"Reasons/Solutions"},
+      {num:439, text:"People are warned to limit energy use but many don't. Why, and how to encourage change?", type:"Problem/Solution", date:"14/12/19"},
+    ]
+  },
+  {
+    title: "Travel & Tourism",
+    emoji: "\u2708\ufe0f",
+    bg: "#E1F5EE",
+    topics: [
+      {num:186, text:"People spend more time travelling for work and study", type:"Reasons/Solutions"},
+      {num:187, text:"Countries believe international tourism has harmful effects. Why, and how to change this view?", type:"Direct question"},
+      {num:188, text:"Scientists and tourists can now travel to remote places like the South Pole", type:"Are advantages more than disadvantages"},
+      {num:189, text:"Children from wealthy countries do unpaid work in poor countries. Who benefits more?", type:"Direct question"},
+      {num:190, text:"Travelling abroad has become easier and cheaper", type:"Positive or negative development", date:"18/5/19"},
+      {num:191, text:"Tourists should accept social/environmental responsibility, or bear none at all", type:"Discuss"},
+      {num:192, text:"Visitors should copy local customs, or hosts should welcome cultural differences", type:"Discuss"},
+      {num:193, text:"Migrants should adopt the new culture rather than stay a separate minority group", type:"Agree/Disagree"},
+      {num:194, text:"Foreign visitors should pay more than locals at cultural/historical sites", type:"Agree/Disagree"},
+      {num:195, text:"Tourist interest in traditional lifestyles slows local modernisation", type:"Agree/Disagree"},
+      {num:196, text:"Same topic as above \u2014 an opposing view", type:"Agree/Disagree"},
+      {num:197, text:"There's no need to travel abroad \u2014 TV and the internet show us enough", type:"Discuss", date:"27/4/19"},
+      {num:198, text:"Mostly tourists, not locals, visit museums and historic sites. Why? Solutions?", type:"Reasons/Solutions", date:"17/8/19"},
+    ]
+  },
+  {
+    title: "Money Matters",
+    emoji: "\ud83d\udcb0",
+    bg: "#FAEEDA",
+    topics: [
+      {num:199, text:"It's easy to apply for and get a credit card", type:"Are advantages more than disadvantages"},
+      {num:200, text:"Online shopping is booming. Why, and what's the effect on shops and communities?", type:"Reasons/Effects"},
+      {num:201, text:"Happiness is directly tied to economic success, or depends on other factors", type:"Discuss"},
+      {num:202, text:"People should keep all their earnings and pay no tax", type:"Agree/Disagree"},
+      {num:203, text:"Paying tax is enough civic duty, or citizenship involves more responsibility", type:"Discuss"},
+      {num:204, text:"Saving for retirement is each individual's own responsibility", type:"Agree/Disagree"},
+      {num:205, text:"Businesses should have social responsibilities, not just make money", type:"Agree/Disagree"},
+    ]
+  },
+  {
+    title: "Rich & Poor",
+    emoji: "\u2696\ufe0f",
+    bg: "#F7E5EC",
+    topics: [
+      {num:206, text:"Developing countries welcome economic growth, developed ones don't. Why? Lessons?", type:"Direct question"},
+      {num:207, text:"A happier society needs a small gap between rich and poor", type:"Agree/Disagree"},
+      {num:208, text:"Technology today is widening the rich-poor gap, or narrowing it", type:"Discuss", date:"7/12/19"},
+      {num:209, text:"The rich-poor gap is widening. What problems does this cause, and what are the solutions?", type:"Problem/Solution", date:"2/2/19"},
+      {num:210, text:"Governments shouldn't give foreign aid while they have unemployed/homeless people at home", type:"Agree/Disagree"},
+    ]
+  },
+  {
+    title: "Family & Society",
+    emoji: "\ud83d\udc6a",
+    bg: "#FCE8F1",
+    topics: [
+      {num:306, text:"Peer pressure shapes young people's behaviour", type:"Are advantages more than disadvantages"},
+      {num:307, text:"Society needs rules and laws; total individual freedom would break it down", type:"Agree/Disagree"},
+      {num:308, text:"People imagine an ideal society but rarely achieve it. What is it, and how do we build one?", type:"Direct question"},
+      {num:309, text:"Modern individuals are becoming more dependent, or more independent, of each other", type:"Discuss"},
+      {num:310, text:"A society led by women would be more peaceful", type:"Agree/Disagree"},
+      {num:438, text:"Most people prefer socialising online to spending time with local friends", type:"Are advantages more than disadvantages", date:"30/11/19"},
+    ]
+  },
+  {
+    title: "Advertising",
+    emoji: "\ud83d\udce2",
+    bg: "#FBEBD9",
+    topics: [
+      {num:311, text:"Advertising surrounds us and increasingly shapes our lives", type:"Are advantages more than disadvantages"},
+      {num:312, text:"Advertising discourages individuality by pushing us to look/act the same", type:"Agree/Disagree"},
+      {num:313, text:"Lots of ads target children and should be banned for their negative effects", type:"Agree/Disagree"},
+      {num:314, text:"Ads increasingly target children \u2014 parents worry, advertisers say it's informative", type:"Discuss"},
+      {num:315, text:"Consumers face growing numbers of competing ads", type:"Effects/Solutions"},
+      {num:316, text:"Overeating is as harmful as smoking, so junk-food ads should be banned like cigarette ads", type:"Agree/Disagree"},
+      {num:317, text:"Advertising pushes quantity over quality", type:"Agree/Disagree"},
+      {num:318, text:"If a product is good, people will buy it anyway \u2014 advertising is unnecessary", type:"Agree/Disagree", date:"11/2/19"},
+    ]
+  },
+  {
+    title: "Globalisation",
+    emoji: "\ud83c\udf10",
+    bg: "#E4EAF3",
+    topics: [
+      {num:319, text:"Goods from the global economy travel long distances to reach us", type:"Are advantages more than disadvantages"},
+      {num:320, text:"Everyone wears the same brands and watches the same shows worldwide", type:"Positive or negative development"},
+      {num:321, text:"As global problems grow, good international relations matter more than ever", type:"Agree/Disagree"},
+      {num:322, text:"Some urgent modern problems can only be solved through international cooperation", type:"Agree/Disagree"},
+      {num:323, text:"Many countries now have the same shops and products", type:"Discuss"},
+      {num:324, text:"Should countries invite foreign companies in, or invest in their own instead?", type:"Discuss"},
+      {num:325, text:"Science and technology are making lifestyles worldwide more alike", type:"Positive or negative development"},
+      {num:326, text:"Multicultural societies bring more benefits than drawbacks", type:"Agree/Disagree"},
+      {num:436, text:"Large shopping malls are now more common than small shops", type:"Positive or negative development"},
+    ]
+  },
+  {
+    title: "Sports & Health",
+    emoji: "\ud83c\udfc3",
+    bg: "#FBEAE5",
+    topics: [
+      {num:351, text:"Government should ban dangerous sports like skydiving and rock climbing", type:"Agree/Disagree"},
+      {num:352, text:"Do the fittest always win in sport, or does mental attitude matter more?", type:"Discuss"},
+      {num:353, text:"Health clubs and gyms, or just walking and using the stairs?", type:"Discuss"},
+      {num:354, text:"Some people keep unhealthy habits despite knowing the risks", type:"Reasons and Solutions"},
+      {num:355, text:"People should look after their health for society's sake, or their own benefit", type:"Agree/Disagree"},
+      {num:356, text:"Government should prioritise healthcare over other spending", type:"Discuss"},
+      {num:357, text:"Football fans behave violently", type:"Reasons and Solutions"},
+      {num:358, text:"Everyone should become vegetarian", type:"Agree/Disagree"},
+      {num:359, text:"Government should subsidise healthy food, or tax unhealthy food", type:"Discuss"},
+      {num:360, text:"Overeating is now a bigger problem worldwide than hunger", type:"Reasons/Solutions"},
+    ]
+  },
+  {
+    title: "Technology & Space",
+    emoji: "\ud83d\udcbb",
+    bg: "#EAEAFB",
+    topics: [
+      {num:361, text:"Complex machines now automate a lot of difficult work", type:"Are advantages more than disadvantages"},
+      {num:362, text:"Computers may become smarter than humans", type:"Discuss"},
+      {num:363, text:"Robots matter for humanity's future, or bring mostly negative effects", type:"Discuss"},
+      {num:364, text:"Mobile phones bring social, medical and technical problems. What are they?", type:"Are advantages more than disadvantages"},
+      {num:365, text:"Mobile phones let people take work or home calls anywhere, any day", type:"Are advantages more than disadvantages"},
+      {num:366, text:"Mobile phones should be banned like smoking", type:"Agree/Disagree"},
+      {num:367, text:"Mobile phones should be banned in public spaces", type:"Agree/Disagree"},
+      {num:368, text:"Technology has made people less creative and less into entertaining themselves", type:"Agree/Disagree"},
+      {num:369, text:"Communication technology has more disadvantages than advantages", type:"Agree/Disagree"},
+      {num:370, text:"Communication technology and transport let people live and work anywhere", type:"\u2014"},
+      {num:371, text:"Computer technology lets people work and study from home", type:"Positive or negative development", date:"23/2/19"},
+      {num:372, text:"Mobile phones and the internet are reducing face-to-face communication", type:"Agree/Disagree"},
+      {num:373, text:"Technology made life more complex \u2014 the fix is living without it", type:"Agree/Disagree"},
+      {num:374, text:"Older technological developments were more effective than recent ones", type:"Agree/Disagree"},
+      {num:375, text:"Technological progress has had a negative side despite its major contributions", type:"Agree/Disagree"},
+      {num:376, text:"How could mobiles and the internet help older people, and how to encourage use?", type:"Direct question"},
+      {num:377, text:"Is internet access necessary for a full life?", type:"Opinion"},
+      {num:378, text:"Space research makes little difference to our daily lives", type:"Agree/Disagree"},
+      {num:379, text:"Money should fund research into living on other planets, such as Mars", type:"Agree/Disagree"},
+      {num:437, text:"Since the internet teaches us about other cultures, there's no need to travel to learn them", type:"Agree/Disagree", date:"16/11/19"},
+    ]
+  },
+  {
+    title: "Animals",
+    emoji: "\ud83d\udc3e",
+    bg: "#F3F3DE",
+    topics: [
+      {num:380, text:"We should only protect animals that are useful to humans", type:"Agree/Disagree"},
+      {num:381, text:"Should we protect endangered animals, or focus on human problems instead?", type:"Discuss"},
+      {num:382, text:"Too many resources go toward protecting wild animals and birds", type:"Agree/Disagree"},
+      {num:383, text:"It's too late to stop animal and plant extinction, or effective action is still possible", type:"Discuss"},
+      {num:384, text:"Why do people do so little about animal and plant extinction?", type:"Problem/Solution"},
+      {num:385, text:"Some believe it's fine to exploit animals; others disagree", type:"Discuss"},
+      {num:386, text:"Using animals for food or products is no longer necessary", type:"Agree/Disagree"},
+      {num:387, text:"Should animal experimentation continue, or not?", type:"Discuss"},
+    ]
+  },
+  {
+    title: "Arts & Museums",
+    emoji: "\ud83c\udfa8",
+    bg: "#F3E4F3",
+    topics: [
+      {num:388, text:"Should governments fund all kinds of artists, or is it a waste of money?", type:"Discuss"},
+      {num:389, text:"More funding goes to theatres/stadiums than to healthcare and education", type:"Agree/Disagree"},
+      {num:390, text:"Spending on the arts, or on health and education?", type:"Discuss"},
+      {num:391, text:"Arts vs. science \u2014 what can the arts teach us that science and technology can't?", type:"Direct question"},
+      {num:392, text:"Governments should fund public services rather than the arts (music, painting)", type:"Agree/Disagree"},
+      {num:393, text:"Is music purely entertainment, or does it serve other roles?", type:"Discuss"},
+      {num:394, text:"Government should fund paintings and statues to beautify cities", type:"Agree/Disagree"},
+      {num:395, text:"Should museums be free, or charge admission?", type:"Discuss"},
+      {num:396, text:"The internet and computers make museums and galleries unnecessary", type:"Agree/Disagree"},
+      {num:397, text:"Should museums only educate, or also entertain?", type:"Discuss"},
+      {num:398, text:"Museums should focus on local works rather than international culture and art", type:"Agree/Disagree"},
+    ]
+  },
+  {
+    title: "Buildings & Urban/Rural",
+    emoji: "\ud83c\udfd9\ufe0f",
+    bg: "#E7EDF2",
+    topics: [
+      {num:399, text:"New buildings should follow traditional style to preserve culture", type:"Agree/Disagree"},
+      {num:400, text:"New towns need public parks and sports facilities more than shopping centres", type:"Agree/Disagree"},
+      {num:401, text:"Architects should focus only on function, not beauty", type:"Agree/Disagree"},
+      {num:402, text:"Vertical cities vs. horizontal cities", type:"Discuss"},
+      {num:403, text:"Government should fund new buildings rather than renovating old ones", type:"Agree/Disagree"},
+      {num:404, text:"Life in big cities is becoming harder, or easier", type:"Discuss"},
+      {num:405, text:"Life in large cities is getting worse", type:"Problem/Solution", date:"19/1/19"},
+      {num:406, text:"What problems do big cities cause? Should small towns be encouraged instead?", type:"Problem/Solution", date:"12/12/19"},
+    ]
+  },
+  {
+    title: "Food",
+    emoji: "\ud83c\udf7d\ufe0f",
+    bg: "#E4F5F1",
+    topics: [
+      {num:433, text:"Global food demand is rising. What's causing it, and what can be done internationally?", type:"Causes/Solutions", date:"12/9/19"},
+    ]
+  },
+];
+
+function classifyType(type) {
+  const t = (type || '').toLowerCase();
+  if (t.includes('agree')) return 'agree';
+  if (t.includes('discuss')) return 'discuss';
+  if (t.includes('problem')) return 'problem';
+  if (t.includes('advantages')) return 'advantage';
+  if (t.includes('positive') || t.includes('negative development')) return 'positive';
+  if (t.includes('direct question') || t.includes('opinion')) return 'direct';
+  return 'other';
+}
+
+function highlight(text, q) {
+  if (!q) return text;
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function renderGrid(filter, query) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  let anyVisible = false;
+  let totalShown = 0;
+
+  DATA.forEach((cat, ci) => {
+    const matchedTopics = cat.topics.filter(t => {
+      const cls = classifyType(t.type);
+      if (filter !== 'all' && cls !== filter) return false;
+      if (query) {
+        return t.text.toLowerCase().includes(query) ||
+               String(t.num).includes(query) ||
+               (t.type && t.type.toLowerCase().includes(query));
+      }
+      return true;
+    });
+
+    if (matchedTopics.length === 0) return;
+    anyVisible = true;
+    totalShown += matchedTopics.length;
+
+    const card = document.createElement('div');
+    card.className = 'super-card' + (query ? ' expanded' : '');
+    card.id = 'card-' + ci;
+
+    const rows = matchedTopics.map(t => {
+      const cls = classifyType(t.type);
+      return `<div class="topic-row">
+        <span class="topic-num">#${t.num}</span>
+        <div class="topic-body">
+          <span class="topic-text">${highlight(t.text, query)}</span>
+          <div class="topic-tags">
+            <span class="topic-type type-${cls}">${t.type}</span>
+            ${t.date ? `<span class="topic-date">${t.date}</span>` : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="card-header" onclick="toggleCard(${ci})">
+        <div class="card-emoji" style="background:${cat.bg}">${cat.emoji}</div>
+        <div class="card-header-text">
+          <div class="card-title">${cat.title}</div>
+          <div class="card-meta">
+            <span class="badge badge-total">${matchedTopics.length} essays</span>
+          </div>
+        </div>
+        <div class="expand-icon">\u25be</div>
+      </div>
+      <div class="sub-area"><div class="topics">${rows}</div></div>
+    `;
+    grid.appendChild(card);
+  });
+
+  if (!anyVisible) {
+    grid.innerHTML = `<div class="no-results">No essays match "<strong>${query.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}</strong>" with the current filter.</div>`;
+  }
+}
+
+function toggleCard(ci) {
+  const card = document.getElementById('card-' + ci);
+  if (!card) return;
+  card.classList.toggle('expanded');
+}
+
+let expandedAll = false;
+document.getElementById('expandAllBtn').addEventListener('click', function() {
+  expandedAll = !expandedAll;
+  document.querySelectorAll('.super-card').forEach(c => {
+    if (expandedAll) c.classList.add('expanded');
+    else c.classList.remove('expanded');
+  });
+  this.textContent = expandedAll ? 'Collapse all' : 'Expand all';
+});
+
+let activeFilter = 'all';
+let activeQuery = '';
+
+document.getElementById('filterGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.btn');
+  if (!btn) return;
+  document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = btn.dataset.filter;
+  renderGrid(activeFilter, activeQuery);
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  activeQuery = e.target.value.toLowerCase().trim();
+  renderGrid(activeFilter, activeQuery);
+});
+
+renderGrid('all', '');
+</script>
+</body>
+</html>

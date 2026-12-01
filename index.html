@@ -4,61 +4,57 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PreIELTS</title>
-<meta name="description" content="Free IELTS preparation resources: Writing Task 2 essay topics and Speaking topic maps. No login needed.">
-<style>
-  :root {
-    --bg: #f7f6f2; --card: #ffffff; --border: #e5e3dd; --text: #1a1916;
-    --muted: #6b6860; --faint: #9a9890; --accent: #2c5f8a; --accent-bg: #eaf2fa;
-    --purple: #5a2d8a; --purple-bg: #f0eafa;
-    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 8px rgba(0,0,0,0.04);
-    --shadow-hover: 0 4px 16px rgba(0,0,0,0.1), 0 1px 4px rgba(0,0,0,0.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141412; --card: #1e1d1a; --border: #2e2d29; --text: #e8e6e0;
-      --muted: #908e86; --faint: #5a5955; --accent: #5b9fd4; --accent-bg: #1a2f45;
-      --purple: #a07ad4; --purple-bg: #1e1030;
-    }
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh;
-    display: flex; flex-direction: column;
-  }
-  main { flex: 1; max-width: 880px; width: 100%; margin: 0 auto; padding: 3rem 1rem 2rem; }
-  h1 { font-size: 30px; letter-spacing: -0.02em; }
-  .lead { color: var(--muted); margin: 0.4rem 0 2rem; max-width: 560px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-  .tool {
-    display: block; background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-    padding: 18px; text-decoration: none; color: inherit; box-shadow: var(--shadow);
-    transition: box-shadow .15s, transform .12s;
-  }
-  .tool:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
-  .icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 19px; margin-bottom: 10px; }
-  .tool h2 { font-size: 16px; margin-bottom: 4px; }
-  .tool p { font-size: 13.5px; color: var(--muted); }
-  footer { border-top: 1px solid var(--border); padding: 1.25rem 1rem; font-size: 12px; color: var(--faint); text-align: center; }
-</style>
+<meta name="description" content="Free IELTS preparation: band criteria, basics and topic maps for Listening, Reading, Writing and Speaking. No login needed.">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="./">PreIELTS</a>
+  <nav class="section-nav" aria-label="Sections"><a href="./" aria-current="page">Home</a><a href="listening/">Listening</a><a href="reading/">Reading</a><a href="writing/">Writing</a><a href="speaking/">Speaking</a></nav>
+</div></header>
 <main>
-  <h1>PreIELTS</h1>
-  <p class="lead">Free IELTS practice resources. No sign-up, no login. Open a tool and start practising.</p>
-  <div class="grid">
-    <a class="tool" href="writing/">
-      <div class="icon" style="background:var(--accent-bg)">✍️</div>
-      <h2>Writing Task 2: Essay Topic Map</h2>
-      <p>Past exam essay questions grouped by theme, filterable by essay type.</p>
-    </a>
-    <a class="tool" href="speaking/">
-      <div class="icon" style="background:var(--purple-bg)">🗣️</div>
-      <h2>Speaking: Topic Map</h2>
-      <p>Part 1 topics and Part 2 cue cards grouped by theme, with priority ratings.</p>
-    </a>
-  </div>
+  <h1 class="page-title">Free IELTS preparation</h1>
+  <p class="lead">Band criteria, the basics of every section, and topic maps. No sign-up, no login. Choose a section and start.</p>
+
+  <section>
+    <div class="cards cards-4">
+      <a class="card" href="listening/">
+        <div class="card-icon" style="background:var(--teal-bg)">🎧</div>
+        <h3>Listening</h3>
+        <p>Score-to-band table, the four parts, question types and tips.</p>
+        <p class="go">Open Listening →</p>
+      </a>
+      <a class="card" href="reading/">
+        <div class="card-icon" style="background:var(--green-bg)">📖</div>
+        <h3>Reading</h3>
+        <p>Academic and General Training band tables, question types and True / False / Not Given.</p>
+        <p class="go">Open Reading →</p>
+      </a>
+      <a class="card" href="writing/">
+        <div class="card-icon" style="background:var(--accent-bg)">✍️</div>
+        <h3>Writing</h3>
+        <p>Band criteria, Task 1 and Task 2 basics, and the Task 2 essay topic map.</p>
+        <p class="go">Open Writing →</p>
+      </a>
+      <a class="card" href="speaking/">
+        <div class="card-icon" style="background:var(--purple-bg)">🗣️</div>
+        <h3>Speaking</h3>
+        <p>Band criteria, the three parts, tips, and the Speaking topic map.</p>
+        <p class="go">Open Speaking →</p>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>How your overall band is calculated</h2>
+    <p>Each of the four sections gets a band from 0 to 9. Your overall band is the average of the four, rounded to the nearest half band.</p>
+    <ul>
+      <li>An average ending in <strong>.25</strong> rounds <strong>up</strong> to the next half band (6.25 → 6.5).</li>
+      <li>An average ending in <strong>.75</strong> rounds <strong>up</strong> to the next whole band (6.75 → 7.0).</li>
+      <li>Example: Listening 6.5 + Reading 6.5 + Writing 5.0 + Speaking 7.0 = 25 ÷ 4 = 6.25 → <strong>overall 6.5</strong>.</li>
+    </ul>
+  </section>
 </main>
-<footer>PreIELTS · Free for everyone · Works on phone and desktop</footer>
+<footer>PreIELTS · Free for everyone, no login · Works on phone and desktop</footer>
 </body>
 </html>
