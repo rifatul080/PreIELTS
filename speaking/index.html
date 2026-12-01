@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Speaking — Topic Map | Kiran Makkar Jan–Apr 2026</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --card: #ffffff;
+    --border: #e5e3dd;
+    --border-strong: #c8c5bc;
+    --text: #1a1916;
+    --muted: #6b6860;
+    --faint: #9a9890;
+    --accent: #2c5f8a;
+    --accent-bg: #eaf2fa;
+    --accent-border: #b8d4ed;
+    --green: #1a6b45;
+    --green-bg: #e8f5ee;
+    --amber: #7a4d0a;
+    --amber-bg: #fdf3e3;
+    --red: #8a2020;
+    --red-bg: #faeaea;
+    --purple: #5a2d8a;
+    --purple-bg: #f0eafa;
+    --teal: #0f6b5a;
+    --teal-bg: #e4f5f1;
+    --coral: #8a3820;
+    --coral-bg: #faeee8;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 8px rgba(0,0,0,0.04);
+    --shadow-hover: 0 4px 16px rgba(0,0,0,0.1), 0 1px 4px rgba(0,0,0,0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --card: #1e1d1a;
+      --border: #2e2d29;
+      --border-strong: #3e3d38;
+      --text: #e8e6e0;
+      --muted: #908e86;
+      --faint: #5a5955;
+      --accent: #5b9fd4;
+      --accent-bg: #1a2f45;
+      --accent-border: #2a4a6a;
+      --green: #4aaa78;
+      --green-bg: #112b1e;
+      --amber: #d4943a;
+      --amber-bg: #2a1f0a;
+      --red: #d46060;
+      --red-bg: #2a1010;
+      --purple: #a07ad4;
+      --purple-bg: #1e1030;
+      --teal: #4abfa8;
+      --teal-bg: #0e2420;
+      --coral: #d4806a;
+      --coral-bg: #2a1510;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .home-link { font-size: 11.5px; color: var(--accent); text-decoration: none; }
+  .home-link:hover { text-decoration: underline; }
+  .site-header h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .header-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 500; padding: 3px 9px; border-radius: 20px; border: 1px solid; }
+  .pill-blue { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+  .pill-green { background: var(--green-bg); color: var(--green); border-color: #a8d8be; }
+  .pill-amber { background: var(--amber-bg); color: var(--amber); border-color: #e2c07a; }
+
+  /* ── Stats bar ── */
+  .stats-bar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .stat { text-align: center; }
+  .stat-n { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-divider { width: 1px; height: 32px; background: var(--border); }
+
+  /* ── Controls ── */
+  .controls {
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-wrap { position: relative; flex: 1 1 220px; max-width: 360px; }
+  .search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+  .search-input {
+    width: 100%;
+    padding: 7px 12px 7px 34px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(44,95,138,0.12); }
+  .search-input::placeholder { color: var(--faint); }
+  .btn-group { display: flex; gap: 4px; flex-wrap: wrap; }
+  .btn {
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .12s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-group-label { font-size: 11.5px; color: var(--faint); font-weight: 500; align-self: center; }
+  .separator { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+
+  /* ── Priority key ── */
+  .priority-key {
+    padding: 0 1.5rem 0.75rem;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pkey-label { font-size: 11.5px; color: var(--faint); font-weight: 500; }
+  .pkey-item { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); }
+  .stars { font-size: 11px; }
+
+  /* ── Grid ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 12px;
+    padding: 0 1.5rem 2rem;
+  }
+
+  /* ── Superclass card ── */
+  .super-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow .15s, transform .12s;
+    box-shadow: var(--shadow);
+  }
+  .super-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+  .super-card.hidden { display: none; }
+
+  .card-header {
+    padding: 14px 16px 12px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    user-select: none;
+  }
+  .card-emoji {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .card-header-text { flex: 1; min-width: 0; }
+  .card-title { font-size: 14px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .card-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .badge-p2 { background: var(--accent-bg); color: var(--accent); }
+  .badge-p1 { background: var(--green-bg); color: var(--green); }
+  .badge-total { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+  .priority-badge { font-size: 11px; color: var(--amber); }
+  .expand-icon {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform .2s, background .12s;
+    color: var(--faint);
+    font-size: 12px;
+  }
+  .super-card.expanded .expand-icon { transform: rotate(180deg); background: var(--bg); }
+
+  /* ── Subcategories ── */
+  .sub-area {
+    display: none;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
+  .super-card.expanded .sub-area { display: flex; }
+
+  .sub-section { padding: 0; }
+  .sub-section + .sub-section { border-top: 1px dashed var(--border); }
+  .sub-header {
+    padding: 10px 16px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
+  .sub-badges { display: flex; gap: 4px; }
+
+  /* ── Topics list ── */
+  .topics { padding: 0 16px 10px; }
+  .topic-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+    transition: background .1s;
+    border-radius: 4px;
+  }
+  .topic-row:last-child { border-bottom: none; }
+  .topic-row:hover { background: var(--bg); margin: 0 -4px; padding-left: 4px; padding-right: 4px; }
+  .topic-type {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+  }
+  .type-p2 { background: var(--accent-bg); color: var(--accent); }
+  .type-p1 { background: var(--green-bg); color: var(--green); }
+  .topic-text { color: var(--text); line-height: 1.45; flex: 1; }
+  .topic-num { font-size: 10px; color: var(--faint); flex-shrink: 0; margin-top: 3px; }
+
+  /* ── No results ── */
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    font-size: 12px;
+    color: var(--faint);
+    text-align: center;
+  }
+
+  /* ── Expand all button ── */
+  .expand-all-btn {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .12s;
+    white-space: nowrap;
+    margin-left: auto;
+  }
+  .expand-all-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Highlight ── */
+  mark { background: #fef3c7; color: inherit; border-radius: 2px; padding: 0 1px; }
+  @media (prefers-color-scheme: dark) { mark { background: #4a3a10; } }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .site-header { height: auto; padding: 10px 1rem; flex-wrap: wrap; }
+    .stats-bar { padding: 0.75rem 1rem; gap: 1rem; }
+    .controls { padding: 0.75rem 1rem; }
+    .priority-key { padding: 0 1rem 0.5rem; }
+    .grid { padding: 0 1rem 2rem; gap: 10px; }
+    .stat-divider { display: none; }
+    .separator { display: none; }
+  }
+
+  /* ── Print ── */
+  @media print {
+    .super-card.expanded .sub-area, .sub-area { display: flex !important; }
+    .controls, .priority-key, .stats-bar .expand-all-btn { display: none; }
+    .super-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    body { background: white; color: black; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <a href="../" class="home-link">← PreIELTS home</a>
+    <h1>IELTS Speaking Topic Map</h1>
+    <div class="header-sub">Kiran Makkar — Jan–Apr 2026 Guesswork</div>
+  </div>
+  <div class="header-right">
+    <span class="pill pill-blue">103 cue cards</span>
+    <span class="pill pill-green">160 Part 1</span>
+    <span class="pill pill-amber">11 superclasses</span>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n">263</div><div class="stat-label">Total topics</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-n">11</div><div class="stat-label">Superclasses</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-n">35</div><div class="stat-label">Subcategories</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-n">103</div><div class="stat-label">Part 2 cards</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-n">160</div><div class="stat-label">Part 1 topics</div></div>
+</div>
+
+<div class="controls">
+  <div class="search-wrap">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input class="search-input" type="search" id="searchInput" placeholder="Search topics…" autocomplete="off">
+  </div>
+  <div class="separator"></div>
+  <span class="btn-group-label">Filter</span>
+  <div class="btn-group" id="filterGroup">
+    <button class="btn active" data-filter="all">All</button>
+    <button class="btn" data-filter="p2">Part 2 only</button>
+    <button class="btn" data-filter="p1">Part 1 only</button>
+    <button class="btn" data-filter="high">High priority</button>
+  </div>
+  <div class="separator"></div>
+  <button class="expand-all-btn" id="expandAllBtn">Expand all</button>
+</div>
+
+<div class="priority-key">
+  <span class="pkey-label">Priority:</span>
+  <span class="pkey-item"><span class="stars">⭐⭐⭐</span> Must prepare</span>
+  <span class="pkey-item"><span class="stars">⭐⭐</span> Important</span>
+  <span class="pkey-item"><span class="stars">⭐</span> Useful</span>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  Works offline · Print-friendly · Dark mode auto-detects · Kiran Makkar Jan–Apr 2026 · 263 topics across 11 superclasses
+</footer>
+
+<script>
+const DATA = [
+  {
+    title: "People & Relationships",
+    emoji: "👥",
+    color: "#534AB7", bg: "#EEEDFE",
+    priority: 3,
+    subs: [
+      {
+        name: "Family",
+        topics: [
+          {type:"P2", text:"Describe a time when you felt proud of a family member", num:"#19"},
+          {type:"P2", text:"Describe the home of someone you know well that you often visit", num:"#22"},
+          {type:"P2", text:"Describe a family member you want to work with in the future", num:"#140"},
+          {type:"P1", text:"Staying with old people"},
+          {type:"P1", text:"Childhood Memory — who you played with, family life"},
+        ]
+      },
+      {
+        name: "Friends",
+        topics: [
+          {type:"P2", text:"Describe a good habit your friend has and you want to develop", num:"#26"},
+          {type:"P2", text:"Describe a time when you told your friend an important truth", num:"#28"},
+          {type:"P2", text:"Describe an argument two of your friends had", num:"#62"},
+          {type:"P2", text:"Describe a friend you like to talk with", num:"#136"},
+          {type:"P2", text:"Describe an interesting discussion you had with a friend", num:"#145"},
+          {type:"P1", text:"Friends — going out, spending time, long-term friendships"},
+          {type:"P1", text:"Making Friends — new friends, childhood friends"},
+          {type:"P1", text:"Chatting — topics, group vs one-on-one, face-to-face vs social media"},
+        ]
+      },
+      {
+        name: "Public figures & inspiring people",
+        topics: [
+          {type:"P2", text:"Describe a successful sportsperson you admire", num:"#24"},
+          {type:"P2", text:"Describe a popular/well-known person in your country", num:"#50"},
+          {type:"P2", text:"Describe a person who inspired you to do something interesting", num:"#86"},
+          {type:"P2", text:"Describe a person who contributes to society", num:"#125"},
+          {type:"P2", text:"Describe a person who helps protect the environment", num:"#106"},
+          {type:"P2", text:"Describe a job that is useful to society", num:"#127"},
+          {type:"P1", text:"Celebrity — favourite celebrity, media coverage, fame"},
+        ]
+      },
+      {
+        name: "People you know",
+        topics: [
+          {type:"P2", text:"Describe a person who makes plans and is good at planning", num:"#21"},
+          {type:"P2", text:"Describe a person from a different cultural background", num:"#63"},
+          {type:"P2", text:"Describe a person you met who you want to work/study with", num:"#70"},
+          {type:"P2", text:"Describe an energetic person that you know", num:"#126"},
+          {type:"P2", text:"Describe an old person who has had an interesting life", num:"#148"},
+          {type:"P2", text:"Describe a person who wears unusual clothes", num:"#57"},
+          {type:"P2", text:"Describe a friend who is good at music/singing", num:"#42"},
+          {type:"P2", text:"Describe someone you really like to spend time with", num:"#142"},
+        ]
+      },
+    ]
+  },
+  {
+    title: "Places & Travel",
+    emoji: "🗺️",
+    color: "#0F6E56", bg: "#E1F5EE",
+    priority: 2,
+    subs: [
+      {
+        name: "Natural places",
+        topics: [
+          {type:"P2", text:"Describe a natural place (parks, mountains, etc.)", num:"#3"},
+          {type:"P2", text:"Describe a place you went to and an outdoor activity you did", num:"#34"},
+          {type:"P2", text:"Describe a place with a lot of trees (forest, oasis)", num:"#104"},
+          {type:"P2", text:"Describe an important river/lake in your country", num:"#147"},
+          {type:"P2", text:"Describe a countryside area you have been to", num:"#130"},
+          {type:"P1", text:"Good View/scenery — favourite place, unforgettable views"},
+          {type:"P1", text:"Weather — hot/cold, dry/wet, forecast habits, climate change"},
+          {type:"P1", text:"Rain/Rainy Days — do you like rain, does it affect your plans"},
+          {type:"P1", text:"Wild Animals — zoos, TV programs, favourite wild animal"},
+          {type:"P1", text:"Plants — keeping plants, growing plants, plants as gifts"},
+        ]
+      },
+      {
+        name: "Cities & built environments",
+        topics: [
+          {type:"P2", text:"Describe an interesting building", num:"#13"},
+          {type:"P2", text:"Describe a city you have been to and would like to visit again", num:"#61"},
+          {type:"P2", text:"Describe a place you would recommend to visitors/travelers", num:"#53"},
+          {type:"P2", text:"Describe a place you'd recommend others to live (not hometown)", num:"#128"},
+          {type:"P2", text:"Describe a foreign country you would like to visit", num:"#117"},
+          {type:"P1", text:"Hometown — name, size, what you like, tourist attractions"},
+          {type:"P1", text:"Crowded places — is your city crowded, do you like crowds"},
+          {type:"P1", text:"Roads and Streets — condition, crossing roads, busy streets"},
+          {type:"P1", text:"Old buildings — preserving history, living in old vs new"},
+          {type:"P1", text:"Street market — popular items, compared to malls"},
+          {type:"P1", text:"Museum — importance, visiting frequency, hometown museums"},
+        ]
+      },
+      {
+        name: "Indoor / personal spaces",
+        topics: [
+          {type:"P2", text:"Describe your favourite place in your house where you can relax", num:"#58"},
+          {type:"P2", text:"Describe someone else's room you enjoy spending time in", num:"#35"},
+          {type:"P2", text:"Describe a person's house/apartment that you think is very good", num:"#55"},
+          {type:"P1", text:"Home/Accommodation — house or flat, favourite room, housemates"},
+          {type:"P1", text:"Staying at home — what you do, favourite place at home"},
+          {type:"P1", text:"Having a Break — how often, naps, rest habits"},
+        ]
+      },
+    ]
+  },
+  {
+    title: "Objects & Possessions",
+    emoji: "🎒",
+    color: "#BA7517", bg: "#FAEEDA",
+    priority: 2,
+    subs: [
+      {
+        name: "Technology gadgets",
+        topics: [
+          {type:"P2", text:"Describe a program or app on your computer or phone", num:"#2"},
+          {type:"P2", text:"Describe a piece of technology you own that is difficult to use", num:"#37"},
+          {type:"P2", text:"Describe a website you often visit", num:"#64"},
+          {type:"P2", text:"Describe a website that sells second-hand items", num:"#67"},
+          {type:"P2", text:"Describe a time you used your cellphone for something important", num:"#134"},
+          {type:"P1", text:"Mobile Phone — first phone, texting vs calling, life changes"},
+          {type:"P1", text:"Computers — first use, life without computers, conditions for use"},
+          {type:"P1", text:"Internet — when you started, how often, influence on people"},
+          {type:"P1", text:"Websites — popular types, favourites, changes over time"},
+          {type:"P1", text:"Technology — what you use, recent buys, important gadgets"},
+          {type:"P1", text:"Text Messages — frequency, replying quickly, popularity"},
+          {type:"P1", text:"Emails — how often, types sent/received, usefulness"},
+          {type:"P1", text:"Robots — importance, home use, driverless cars, movies"},
+          {type:"P1", text:"Machine — favourite, washing machines, reading instructions"},
+          {type:"P1", text:"Video games — do you play, types, good for young people"},
+        ]
+      },
+      {
+        name: "Everyday items & fashion",
+        topics: [
+          {type:"P2", text:"Describe something you can't live without (not a computer/phone)", num:"#17"},
+          {type:"P2", text:"Describe an invention that is useful in your daily life", num:"#131"},
+          {type:"P1", text:"Shoes — buying frequency, online shopping, fashionable vs comfortable"},
+          {type:"P1", text:"Clothing — what you like to wear, casual vs smart, choosing clothes"},
+          {type:"P1", text:"Hats/caps — wearing habits, types, where you buy"},
+          {type:"P1", text:"Bags — types you like, everyday use, different bags for different occasions"},
+          {type:"P1", text:"Jewelry — wearing, buying, meaningful pieces"},
+          {type:"P1", text:"T-shirts — frequency, pictures/prints, fashion for older people"},
+          {type:"P1", text:"Sunglasses — wearing habits, spending money, as a gift"},
+          {type:"P1", text:"Pen or Pencil — preference, last purchase, as a gift"},
+          {type:"P1", text:"Keys — carrying many keys, losing keys, leaving with neighbours"},
+          {type:"P1", text:"Perfume — using, spraying, as a gift, spending habits"},
+          {type:"P1", text:"Coins — daily use, collecting, convenience"},
+        ]
+      },
+      {
+        name: "Gifts & shopping",
+        topics: [
+          {type:"P2", text:"Describe an item on which you spent more than expected", num:"#5"},
+          {type:"P2", text:"Describe a time when you received money as a gift", num:"#91"},
+          {type:"P2", text:"Describe something you received for free", num:"#124"},
+          {type:"P2", text:"Describe a special cake you received from others", num:"#143"},
+          {type:"P2", text:"Describe something you bought that you wanted to return", num:"#102"},
+          {type:"P2", text:"Describe a problem you had while shopping online or in a store", num:"#71"},
+          {type:"P1", text:"Gifts — received recently, handmade gifts, choosing gifts"},
+          {type:"P1", text:"Borrowing/lending — lending things, borrowing money, books"},
+          {type:"P1", text:"Collecting things — what you keep, things from childhood"},
+          {type:"P1", text:"Lost and found — reporting to police, social media, what you do"},
+          {type:"P1", text:"Losing things — how often, avoiding it, helping others"},
+        ]
+      },
+    ]
+  },
+  {
+    title: "Technology & Media",
+    emoji: "💻",
+    color: "#185FA5", bg: "#E6F1FB",
+    priority: 2,
+    subs: [
+      {
+        name: "Social media & online",
+        topics: [
+          {type:"P2", text:"Describe a time you saw something interesting on social media", num:"#27"},
+          {type:"P1", text:"Social Media — when you started, time spent, what people do, popular platforms"},
+        ]
+      },
+      {
+        name: "News & information",
+        topics: [
+          {type:"P2", text:"Describe a time when you needed to search for information", num:"#73"},
+          {type:"P1", text:"News — how you find it, talking with friends about news, morning news"},
+          {type:"P1", text:"Advertisement — types you like, transport ads, childhood impressions"},
+        ]
+      },
+      {
+        name: "Books, reading & writing",
+        topics: [
+          {type:"P2", text:"Describe a book you read that you found useful", num:"#30"},
+          {type:"P2", text:"Describe a story or novel you have read that was interesting", num:"#69"},
+          {type:"P1", text:"Books and reading habits — books vs movies, reading frequency, habits changing"},
+          {type:"P1", text:"E-books and paper books — preference, reading online, future of paper books"},
+          {type:"P1", text:"Writing — how much, what you like to write, typing vs handwriting"},
+          {type:"P1", text:"Library — frequency, what you do there, childhood library visits"},
+          {type:"P1", text:"Typing — keyboard preference, learning to type, improving speed"},
+        ]
+      },
+    ]
+  },
+  {
+    title: "Activities & Experiences",
+    emoji: "🏃",
+    color: "#993C1D", bg: "#FAECE7",
+    priority: 3,
+    subs: [
+      {
+        name: "Sports & outdoor",
+        topics: [
+          {type:"P2", text:"Describe an outdoor sport you would like to do", num:"#51"},
+          {type:"P2", text:"Describe a sports event you would like to watch", num:"#54"},
+          {type:"P2", text:"Describe a sports competition you watched", num:"#65"},
+          {type:"P2", text:"Describe a popular place for sports (e.g. a stadium) you visited", num:"#59"},
+          {type:"P2", text:"Describe a sport that you really like", num:"#107"},
+          {type:"P2", text:"Describe a water sport you would like to try in the future", num:"#110"},
+          {type:"P2", text:"Describe an exciting activity you tried for the first time", num:"#39"},
+          {type:"P1", text:"Sports programs — watching live, alone vs with friends, future events"},
+          {type:"P1", text:"Running — how often, where, last time, running as a sport"},
+          {type:"P1", text:"Fishing — childhood fishing, eating fish, popularity in country"},
+          {type:"P1", text:"Bikes — childhood bike, current habits, popularity"},
+          {type:"P1", text:"Exciting activities — tried any, childhood excitement, bungee/scuba"},
+          {type:"P1", text:"Hobby — hobbies now and in childhood, shared with family"},
+          {type:"P1", text:"Teamwork — likes/dislikes, what you learn, teaming up before"},
+        ]
+      },
+      {
+        name: "Travel & outings",
+        topics: [
+          {type:"P2", text:"Describe a great dinner you and your friends/family enjoyed", num:"#41"},
+          {type:"P2", text:"Describe a time you enjoyed a free day off work or school", num:"#111"},
+          {type:"P1", text:"Going out — bringing food, cash habits, carrying your phone"},
+          {type:"P1", text:"Holidays — last holiday, favourite public holiday, what you do"},
+          {type:"P1", text:"Day Off — last time off, what you do, with parents or friends"},
+          {type:"P1", text:"Weekends — what you do, work or rest, routine"},
+          {type:"P1", text:"Walking — how much, walking in parks, favourite walk location"},
+          {type:"P1", text:"Transport — advantages of public transport, expensive vs convenient"},
+          {type:"P1", text:"Public transportation — what you take, as a kid, future trends"},
+        ]
+      },
+      {
+        name: "Childhood & past experiences",
+        topics: [
+          {type:"P2", text:"Describe your first day at school that you remember", num:"#66"},
+          {type:"P2", text:"Describe a toy you liked in your childhood", num:"#146"},
+          {type:"P1", text:"Childhood Memory — playing, best memories, city vs countryside"},
+          {type:"P1", text:"Stages of life — current stage, happiest stage, next stage plans"},
+        ]
+      },
+      {
+        name: "Memorable events & incidents",
+        topics: [
+          {type:"P2", text:"Describe an unforgettable experience you had", num:"#101"},
+          {type:"P2", text:"Describe an occasion when you lost your way", num:"#32"},
+          {type:"P2", text:"Describe a time when the electricity suddenly went off", num:"#38"},
+          {type:"P2", text:"Describe a time you were stuck in a traffic jam", num:"#137"},
+          {type:"P2", text:"Describe a time when you forgot/missed an appointment", num:"#56"},
+          {type:"P2", text:"Describe a time when you were late for an important meeting/event", num:"#152"},
+          {type:"P2", text:"Describe something that surprised you and made you happy", num:"#139"},
+          {type:"P2", text:"Describe something you did with a group of people", num:"#151"},
+        ]
+      },
+    ]
+  },
+  {
+    title: "Work, Education & Society",
+    emoji: "🏫",
+    color: "#3B6D11", bg: "#EAF3DE",
+    priority: 2,
+    subs: [
+      {
+        name: "Work & career",
+        topics: [
+          {type:"P2", text:"Describe a perfect job you would like to have in the future", num:"#14"},
+          {type:"P2", text:"Describe a job that is useful to society", num:"#127"},
+          {type:"P1", text:"Work or Studies — what you do, why you chose it, do you like it"},
+          {type:"P1", text:"Small business — local businesses, big vs small, starting your own"},
+          {type:"P1", text:"Teamwork — what you learn, teaming up with others"},
+          {type:"P1", text:"Challenges — dealing with daily challenges, challenging subjects"},
+        ]
+      },
+      {
+        name: "School & education",
+        topics: [
+          {type:"P2", text:"Describe a rule that is important in your school or at work", num:"#118"},
+          {type:"P2", text:"Describe an area/subject of science you are interested in", num:"#119"},
+          {type:"P1", text:"Rules — school rules, more or fewer rules, dedicated teachers"},
+          {type:"P1", text:"School — which school, teachers, learning atmosphere, differences"},
+          {type:"P1", text:"High school — friends you kept, first day, subjects, parents' choice"},
+          {type:"P1", text:"Teachers — favourite teacher, still in contact, how they helped"},
+          {type:"P1", text:"Science — do you like it, when you started, interesting subjects"},
+          {type:"P1", text:"Geography — usefulness, learning it, becoming a teacher"},
+          {type:"P1", text:"Language — what you speak, learning English, other languages"},
+          {type:"P1", text:"Numbers — favourite number, remembering phone numbers, maths"},
+        ]
+      },
+      {
+        name: "Society & community",
+        topics: [
+          {type:"P2", text:"Describe a time when you received good service in a shop", num:"#16"},
+          {type:"P2", text:"Describe a talk you gave to a group of people", num:"#25"},
+          {type:"P1", text:"Helping others — how you help neighbours, parents teaching you"},
+          {type:"P1", text:"Asking for Help — last time, types of help, teachers helping students"},
+          {type:"P1", text:"Public Places — talking to strangers, headphones, going with friends"},
+          {type:"P1", text:"Praise/encouragement — achievements, being praised, praising others"},
+        ]
+      },
+    ]
+  },
+  {
+    title: "Nature & Environment",
+    emoji: "🌿",
+    color: "#0F6E56", bg: "#E1F5EE",
+    priority: 1,
+    subs: [
+      {
+        name: "Environment & ecology",
+        topics: [
+          {type:"P2", text:"Describe a time when you saw a lot of plastic waste", num:"#60"},
+          {type:"P2", text:"Describe a person who helps to protect the environment", num:"#106"},
+          {type:"P1", text:"Growing vegetables/fruits — interested in it, popular in country, easy to do"},
+          {type:"P1", text:"Wild Animals — country's animals, zoos, favourite wild animal"},
+          {type:"P1", text:"Plants — keeping plants, what you grew, giving plants as gifts"},
+          {type:"P1", text:"Flowers — giving flowers, people who love flowers, flowers near you"},
+        ]
+      },
+      {
+        name: "Sky & natural phenomena",
+        topics: [
+          {type:"P2", text:"Describe something you saw in the sky (kites, birds, sunset)", num:"#33"},
+          {type:"P1", text:"Outer space and stars — learning about space, science fiction, future travel"},
+          {type:"P1", text:"Weather — hot/cold preference, forecast habits, climate change effects"},
+          {type:"P1", text:"Rain — liking rainy days, how much it rains, changing plans for rain"},
+        ]
+      },
+    ]
+  },
+  {
+    title: "Food & Lifestyle",
+    emoji: "🍜",
+    color: "#854F0B", bg: "#FAEEDA",
+    priority: 2,
+    subs: [
+      {
+        name: "Food & drink",
+        topics: [
+          {type:"P2", text:"Describe a kind of foreign food you like and have had", num:"#103"},
+          {type:"P2", text:"Describe a great dinner you and your friends/family enjoyed", num:"#41"},
+          {type:"P2", text:"Describe a special cake you received from others", num:"#143"},
+          {type:"P1", text:"Food — favourite food, childhood food, seasonal food"},
+          {type:"P1", text:"Housework and cooking — do you cook, cleaning habits, breakfast at home"},
+          {type:"P1", text:"Snacks — what you like, childhood snacks, when you eat snacks, healthy?"},
+          {type:"P1", text:"Tea and Coffee — popularity, serving guests, buying from shops"},
+          {type:"P1", text:"Chocolates — frequency, childhood, flavours, as a gift"},
+          {type:"P1", text:"Ice Cream — love it, childhood, nearby shops, making your own"},
+          {type:"P1", text:"Cake — types, baking, when you eat it, favourite kind"},
+          {type:"P1", text:"Breakfast — what you eat, importance, childhood vs now"},
+        ]
+      },
+      {
+        name: "Health & habits",
+        topics: [
+          {type:"P2", text:"Describe a positive change you made recently in your daily routine", num:"#18"},
+          {type:"P2", text:"Describe a good habit your friend has and you want to develop", num:"#26"},
+          {type:"P1", text:"Health — how you keep healthy, favourite sport, health classes"},
+          {type:"P1", text:"Staying Up Late — how often, childhood, what you do, feeling next day"},
+          {type:"P1", text:"Morning Routine — getting up early, what you do, weekends"},
+          {type:"P1", text:"Morning Time — morning habits, childhood mornings, weekday vs weekend"},
+          {type:"P1", text:"Sitting down — falling asleep on sofa, sitting long, favourite seat"},
+          {type:"P1", text:"Patience — are you patient, what makes you impatient, vs childhood"},
+        ]
+      },
+    ]
+  },
+  {
+    title: "Arts, Culture & Entertainment",
+    emoji: "🎵",
+    color: "#72243E", bg: "#FBEAF0",
+    priority: 2,
+    subs: [
+      {
+        name: "Music",
+        topics: [
+          {type:"P2", text:"Describe a singer whose music/songs you like", num:"#36"},
+          {type:"P2", text:"Describe a friend who is good at music/singing", num:"#42"},
+          {type:"P2", text:"Describe an interesting song", num:"#144"},
+          {type:"P2", text:"Describe a line (or a few words) from a poem or song", num:"#121"},
+          {type:"P2", text:"Describe a live performance you enjoyed watching", num:"#105"},
+          {type:"P1", text:"Music — types, how often, time spent, concerts, live music"},
+          {type:"P1", text:"Musical Instruments — learning to play, favourite instruments, school"},
+          {type:"P1", text:"Singing — do you like it, lessons, who you sing for, happiness"},
+        ]
+      },
+      {
+        name: "Film, TV & entertainment",
+        topics: [
+          {type:"P2", text:"Describe a film that made you laugh", num:"#52"},
+          {type:"P2", text:"Describe a movie you watched that you felt disappointed about", num:"#20"},
+          {type:"P2", text:"Describe a program you like to watch", num:"#68"},
+          {type:"P2", text:"Describe a TV series you like", num:"#108"},
+          {type:"P1", text:"Films — what films you like, childhood cinema, going with friends"},
+          {type:"P1", text:"Laughing — last time you laughed, funny person, funny movies"},
+        ]
+      },
+      {
+        name: "Art, photography & creativity",
+        topics: [
+          {type:"P2", text:"Describe a photo that you enjoy looking at", num:"#99"},
+          {type:"P1", text:"Art — do you like art, galleries, modern vs traditional"},
+          {type:"P1", text:"Art/drawing — childhood drawing, going to galleries, learning more"},
+          {type:"P1", text:"Taking photos — improving skills, selfies, favourite family photo"},
+        ]
+      },
+      {
+        name: "Traditions & culture",
+        topics: [
+          {type:"P2", text:"Describe an interesting traditional story", num:"#23"},
+          {type:"P2", text:"Describe a person from a different cultural background you enjoy time with", num:"#63"},
+          {type:"P1", text:"Names — special meaning, choosing names, same name in family"},
+          {type:"P1", text:"Birthday — what you do, childhood celebrations, importance"},
+        ]
+      },
+    ]
+  },
+  {
+    title: "Emotions, Values & Personal Growth",
+    emoji: "🌱",
+    color: "#5a2d8a", bg: "#f0eafa",
+    priority: 3,
+    subs: [
+      {
+        name: "Decision making & planning",
+        topics: [
+          {type:"P2", text:"Describe an important decision made with the help of other people", num:"#40"},
+          {type:"P2", text:"Describe an important decision that you made", num:"#122"},
+          {type:"P2", text:"Describe a difficult decision you made that had a good result", num:"#132"},
+          {type:"P2", text:"Describe a plan you had to change recently", num:"#109"},
+          {type:"P2", text:"Describe a time you made a promise to someone", num:"#120"},
+          {type:"P1", text:"Plan/Schedule — making plans, paper vs phone, benefits of planning"},
+          {type:"P1", text:"List — shopping lists, work lists, paper vs digital"},
+          {type:"P1", text:"Being busy — busier now vs childhood, last time very busy"},
+        ]
+      },
+      {
+        name: "Challenges & achievements",
+        topics: [
+          {type:"P2", text:"Describe a difficult thing you did and succeeded in", num:"#72"},
+          {type:"P2", text:"Describe a time that something changed your life in good ways", num:"#129"},
+          {type:"P2", text:"Describe a way/change that helps you save a lot of time", num:"#135"},
+          {type:"P1", text:"Doing Something Well — experience, teacher feedback, telling friends"},
+          {type:"P1", text:"Challenges — dealing with daily challenges, challenging subjects"},
+          {type:"P1", text:"Talents — family talent, useful for future, recent or from childhood"},
+          {type:"P1", text:"Dream — childhood dream, sticking to dreams, dream job, ambition"},
+        ]
+      },
+      {
+        name: "Communication & social situations",
+        topics: [
+          {type:"P2", text:"Describe the first time you talked in a foreign language", num:"#29"},
+          {type:"P2", text:"Describe a time when someone apologized to you", num:"#31"},
+          {type:"P2", text:"Describe a time when someone asked for your opinion", num:"#133"},
+          {type:"P1", text:"Asking for Help — last time, types of help, teachers helping"},
+          {type:"P1", text:"Sharing — what you share, parents teaching sharing, unsuitable things"},
+          {type:"P1", text:"Borrowing/lending — feelings when things not returned, borrowing money"},
+        ]
+      },
+      {
+        name: "Feelings & mindset",
+        topics: [
+          {type:"P2", text:"Describe something that surprised you and made you happy", num:"#139"},
+          {type:"P1", text:"Feeling bored — how often, what you do, childhood vs adulthood"},
+          {type:"P1", text:"Happy things — what made you happy lately, childhood, future happiness"},
+          {type:"P1", text:"Memory — good at memorising, forgetting important things, how you remember"},
+          {type:"P1", text:"Patience — are you patient, impatience triggers, change from childhood"},
+          {type:"P1", text:"Concentrate — long concentration, noisy places, staying focused"},
+        ]
+      },
+    ]
+  },
+  {
+    title: "Daily Life & Routines",
+    emoji: "🏠",
+    color: "#5F5E5A", bg: "#F1EFE8",
+    priority: 1,
+    subs: [
+      {
+        name: "Home & chores",
+        topics: [
+          {type:"P1", text:"Housework and cooking — cooking at home, cleaning, breakfast"},
+          {type:"P1", text:"Fixing Things — how often, learning to fix, what if it can't be fixed"},
+          {type:"P1", text:"Collecting things — what you keep, childhood collections, organising"},
+          {type:"P1", text:"Staying at home — do you like it, what you do, childhood habits"},
+        ]
+      },
+      {
+        name: "Time & leisure",
+        topics: [
+          {type:"P1", text:"Hobbies — current hobbies, childhood hobbies, shared with family"},
+          {type:"P1", text:"Spare time — how often you have free time, what you do"},
+          {type:"P1", text:"Spending time by yourself — how often, what you do, do you like it"},
+          {type:"P1", text:"Favourite Day — which day, least favourite, how you spend your time"},
+          {type:"P1", text:"Evening time — what you do, childhood evenings, weekday vs weekend"},
+          {type:"P1", text:"Weekends — what you do, work or study on weekends"},
+          {type:"P1", text:"Noise — quiet vs noisy places, kinds of noise near you, noise as a right"},
+          {type:"P1", text:"Quiet/noisy places — preference, weekend choice, noise tolerance"},
+          {type:"P1", text:"Puzzles — childhood puzzles, word vs number puzzles, good for elderly"},
+        ]
+      },
+      {
+        name: "Finance",
+        topics: [
+          {type:"P2", text:"Describe an item on which you spent more than expected", num:"#5"},
+          {type:"P1", text:"Saving vs spending — payment apps, credit cards, how you save"},
+        ]
+      },
+    ]
+  },
+];
+
+const PRIORITY_LABELS = ['', '⭐', '⭐⭐', '⭐⭐⭐'];
+
+function highlight(text, q) {
+  if (!q) return text;
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function renderGrid(filter, query) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  let anyVisible = false;
+
+  DATA.forEach((cat, ci) => {
+    const p2count = cat.subs.reduce((a, s) => a + s.topics.filter(t => t.type === 'P2').length, 0);
+    const p1count = cat.subs.reduce((a, s) => a + s.topics.filter(t => t.type === 'P1').length, 0);
+
+    // Filter at card level
+    if (filter === 'p2' && p2count === 0) return;
+    if (filter === 'p1' && p1count === 0) return;
+    if (filter === 'high' && cat.priority < 3) return;
+
+    // Search filter
+    let matchedSubs = cat.subs.map(sub => {
+      let matchedTopics = sub.topics.filter(t => {
+        if (filter === 'p2' && t.type !== 'P2') return false;
+        if (filter === 'p1' && t.type !== 'P1') return false;
+        if (query) return t.text.toLowerCase().includes(query) || (t.num && t.num.includes(query));
+        return true;
+      });
+      return { ...sub, matchedTopics };
+    }).filter(s => s.matchedTopics.length > 0);
+
+    if (query && matchedSubs.length === 0) return;
+    if (!query) matchedSubs = cat.subs.map(sub => {
+      let matchedTopics = sub.topics.filter(t => {
+        if (filter === 'p2' && t.type !== 'P2') return false;
+        if (filter === 'p1' && t.type !== 'P1') return false;
+        return true;
+      });
+      return { ...sub, matchedTopics };
+    }).filter(s => s.matchedTopics.length > 0);
+
+    if (matchedSubs.length === 0) return;
+    anyVisible = true;
+
+    const card = document.createElement('div');
+    card.className = 'super-card' + (query ? ' expanded' : '');
+    card.id = 'card-' + ci;
+
+    const subHTML = matchedSubs.map(sub => {
+      const p2 = sub.matchedTopics.filter(t => t.type === 'P2').length;
+      const p1 = sub.matchedTopics.filter(t => t.type === 'P1').length;
+      const rows = sub.matchedTopics.map(t =>
+        `<div class="topic-row">
+          <span class="topic-type type-${t.type.toLowerCase()}">${t.type}</span>
+          <span class="topic-text">${highlight(t.text, query)}</span>
+          ${t.num ? `<span class="topic-num">${t.num}</span>` : ''}
+        </div>`
+      ).join('');
+      return `<div class="sub-section">
+        <div class="sub-header">
+          <span class="sub-name">${sub.name}</span>
+          <div class="sub-badges">
+            ${p2 ? `<span class="badge badge-p2">P2: ${p2}</span>` : ''}
+            ${p1 ? `<span class="badge badge-p1">P1: ${p1}</span>` : ''}
+          </div>
+        </div>
+        <div class="topics">${rows}</div>
+      </div>`;
+    }).join('');
+
+    const totalFiltered = matchedSubs.reduce((a, s) => a + s.matchedTopics.length, 0);
+    const shownP2 = matchedSubs.reduce((a, s) => a + s.matchedTopics.filter(t => t.type==='P2').length, 0);
+    const shownP1 = matchedSubs.reduce((a, s) => a + s.matchedTopics.filter(t => t.type==='P1').length, 0);
+
+    card.innerHTML = `
+      <div class="card-header" onclick="toggleCard(${ci})">
+        <div class="card-emoji" style="background:${cat.bg}">${cat.emoji}</div>
+        <div class="card-header-text">
+          <div class="card-title">${cat.title}</div>
+          <div class="card-meta">
+            ${shownP2 ? `<span class="badge badge-p2">P2: ${shownP2}</span>` : ''}
+            ${shownP1 ? `<span class="badge badge-p1">P1: ${shownP1}</span>` : ''}
+            <span class="badge badge-total">${totalFiltered} topics</span>
+            <span class="priority-badge">${PRIORITY_LABELS[cat.priority]}</span>
+          </div>
+        </div>
+        <div class="expand-icon">▾</div>
+      </div>
+      <div class="sub-area">${subHTML}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  if (!anyVisible) {
+    grid.innerHTML = `<div class="no-results">No topics match "<strong>${query.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}</strong>" with the current filter.</div>`;
+  }
+}
+
+function toggleCard(ci) {
+  const card = document.getElementById('card-' + ci);
+  if (!card) return;
+  card.classList.toggle('expanded');
+}
+
+let expandedAll = false;
+document.getElementById('expandAllBtn').addEventListener('click', function() {
+  expandedAll = !expandedAll;
+  document.querySelectorAll('.super-card').forEach(c => {
+    if (expandedAll) c.classList.add('expanded');
+    else c.classList.remove('expanded');
+  });
+  this.textContent = expandedAll ? 'Collapse all' : 'Expand all';
+});
+
+let activeFilter = 'all';
+let activeQuery = '';
+
+document.getElementById('filterGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.btn');
+  if (!btn) return;
+  document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = btn.dataset.filter;
+  renderGrid(activeFilter, activeQuery);
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  activeQuery = e.target.value.toLowerCase().trim();
+  renderGrid(activeFilter, activeQuery);
+});
+
+renderGrid('all', '');
+</script>
+</body>
+</html>
