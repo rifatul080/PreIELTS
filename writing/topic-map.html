@@ -264,6 +264,16 @@
   .type-other { background: var(--coral-bg); color: var(--coral); }
   .topic-date { font-size: 10px; color: var(--faint); }
 
+
+  /* ── Opened card spans the full row; closed cards fill the gaps ── */
+  .grid { grid-auto-flow: row dense; }
+  .super-card.expanded { grid-column: 1 / -1; }
+  .super-card.expanded:hover { transform: none; }
+  .super-card.expanded .topics {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); column-gap: 28px;
+  }
+  .super-card.expanded .topic-row:last-child { border-bottom: 1px solid var(--border); }
+
   /* ── No results ── */
   .no-results {
     grid-column: 1/-1;
@@ -818,6 +828,14 @@ function toggleCard(ci) {
   const card = document.getElementById('card-' + ci);
   if (!card) return;
   card.classList.toggle('expanded');
+  if (card.classList.contains('expanded')) {
+    // Keep the opened card's title in view, just below the sticky header
+    const hdr = document.querySelector('.site-header').offsetHeight;
+    const top = card.getBoundingClientRect().top;
+    if (top < hdr || top > window.innerHeight * 0.6) {
+      window.scrollTo({ top: window.scrollY + top - hdr - 12, behavior: 'smooth' });
+    }
+  }
 }
 
 let expandedAll = false;
