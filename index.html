@@ -4,57 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PreIELTS</title>
-<meta name="description" content="Free IELTS preparation: band criteria, basics and topic maps for Listening, Reading, Writing and Speaking. No login needed.">
+<meta name="description" content="Free IELTS preparation for Listening, Reading, Writing and Speaking. No login needed.">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+  .home {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 3rem 16px; gap: 2.5rem;
+  }
+  .logo {
+    font-size: clamp(40px, 8vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+    color: var(--text); text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  .modules {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    width: 100%; max-width: 620px;
+  }
+  .module {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    aspect-ratio: 4 / 3; border-radius: 18px; text-decoration: none; color: #fff;
+    font-size: clamp(18px, 3.5vw, 24px); font-weight: 700; letter-spacing: -0.01em;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .module:hover, .module:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.18); }
+  .module:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .module .ico { font-size: clamp(34px, 7vw, 48px); line-height: 1; }
+  .m-listening { background: linear-gradient(135deg, #0f8a74, #0b6b5a); }
+  .m-reading   { background: linear-gradient(135deg, #2f8f4e, #1f6b38); }
+  .m-writing   { background: linear-gradient(135deg, #2c6fb0, #1f4f82); }
+  .m-speaking  { background: linear-gradient(135deg, #7a45b8, #5a2d8a); }
+  @media (max-width: 420px) { .modules { gap: 12px; } .module { border-radius: 14px; } }
+</style>
 </head>
 <body>
-<header class="site-header"><div class="header-inner">
-  <a class="brand" href="./">PreIELTS</a>
-  <nav class="section-nav" aria-label="Sections"><a href="./" aria-current="page">Home</a><a href="listening/">Listening</a><a href="reading/">Reading</a><a href="writing/">Writing</a><a href="speaking/">Speaking</a></nav>
-</div></header>
-<main>
-  <h1 class="page-title">Free IELTS preparation</h1>
-  <p class="lead">Band criteria, the basics of every section, and topic maps. No sign-up, no login. Choose a section and start.</p>
-
-  <section>
-    <div class="cards cards-4">
-      <a class="card" href="listening/">
-        <div class="card-icon" style="background:var(--teal-bg)">🎧</div>
-        <h3>Listening</h3>
-        <p>Score-to-band table, the four parts, question types and tips.</p>
-        <p class="go">Open Listening →</p>
-      </a>
-      <a class="card" href="reading/">
-        <div class="card-icon" style="background:var(--green-bg)">📖</div>
-        <h3>Reading</h3>
-        <p>Academic and General Training band tables, question types and True / False / Not Given.</p>
-        <p class="go">Open Reading →</p>
-      </a>
-      <a class="card" href="writing/">
-        <div class="card-icon" style="background:var(--accent-bg)">✍️</div>
-        <h3>Writing</h3>
-        <p>Band criteria, Task 1 and Task 2 basics, and the Task 2 essay topic map.</p>
-        <p class="go">Open Writing →</p>
-      </a>
-      <a class="card" href="speaking/">
-        <div class="card-icon" style="background:var(--purple-bg)">🗣️</div>
-        <h3>Speaking</h3>
-        <p>Band criteria, the three parts, tips, and the Speaking topic map.</p>
-        <p class="go">Open Speaking →</p>
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <h2>How your overall band is calculated</h2>
-    <p>Each of the four sections gets a band from 0 to 9. Your overall band is the average of the four, rounded to the nearest half band.</p>
-    <ul>
-      <li>An average ending in <strong>.25</strong> rounds <strong>up</strong> to the next half band (6.25 → 6.5).</li>
-      <li>An average ending in <strong>.75</strong> rounds <strong>up</strong> to the next whole band (6.75 → 7.0).</li>
-      <li>Example: Listening 6.5 + Reading 6.5 + Writing 5.0 + Speaking 7.0 = 25 ÷ 4 = 6.25 → <strong>overall 6.5</strong>.</li>
-    </ul>
-  </section>
+<main class="home">
+  <a class="logo" href="./">Pre<span>IELTS</span></a>
+  <nav class="modules" aria-label="Modules">
+    <a class="module m-listening" href="listening/"><span class="ico" aria-hidden="true">🎧</span>Listening</a>
+    <a class="module m-reading" href="reading/"><span class="ico" aria-hidden="true">📖</span>Reading</a>
+    <a class="module m-writing" href="writing/"><span class="ico" aria-hidden="true">✍️</span>Writing</a>
+    <a class="module m-speaking" href="speaking/"><span class="ico" aria-hidden="true">🗣️</span>Speaking</a>
+  </nav>
 </main>
-<footer>PreIELTS · Free for everyone, no login · Works on phone and desktop</footer>
 </body>
 </html>
