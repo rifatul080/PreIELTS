@@ -274,6 +274,42 @@
   }
   .super-card.expanded .topic-row:last-child { border-bottom: 1px solid var(--border); }
 
+
+  /* ── Band 7+ ideas: button + side panel ── */
+  .tip-btn {
+    font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; margin-left: auto;
+    padding: 2px 9px; border-radius: 20px; border: 1px solid var(--amber);
+    background: var(--amber-bg); color: var(--amber); white-space: nowrap;
+  }
+  .tip-btn:hover { filter: brightness(1.1); }
+  .tip-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tip-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 300; }
+  .tip-panel {
+    position: fixed; z-index: 301; top: 0; right: 0; bottom: 0; width: min(440px, 100%);
+    background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 14px 0 0 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3); padding: 22px 22px 18px; overflow-y: auto;
+    font-size: 14px; line-height: 1.55; animation: tipSlide .2s ease-out;
+  }
+  .tip-panel[hidden], .tip-overlay[hidden] { display: none; }
+  .tip-kicker { font-size: 11.5px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .05em; }
+  .tip-panel h3 { font-size: 17px; line-height: 1.35; margin: 6px 36px 8px 0; }
+  .tip-type-tag { display: inline-block; margin-bottom: 14px; }
+  .tip-panel ul { list-style: none; margin: 0; padding: 0; }
+  .tip-panel li { margin: 0 0 10px; padding-left: 14px; position: relative; }
+  .tip-panel li::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .tip-panel b { color: var(--accent); }
+  .tip-note { font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 6px; }
+  .tip-close {
+    position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer;
+  }
+  @keyframes tipSlide { from { transform: translateX(40px); opacity: 0; } }
+  @keyframes tipUp { from { transform: translateY(40px); opacity: 0; } }
+  @media (max-width: 600px) {
+    .tip-panel { top: auto; left: 0; width: 100%; max-height: 82vh; border-radius: 16px 16px 0 0; animation: tipUp .2s ease-out; }
+  }
+  @media print { .tip-btn, .tip-panel, .tip-overlay { display: none !important; } }
+
   /* ── No results ── */
   .no-results {
     grid-column: 1/-1;
@@ -382,14 +418,26 @@
   <span class="pkey-item"><span class="pkey-dot" style="background:var(--teal)"></span>Positive/Negative dev.</span>
   <span class="pkey-item"><span class="pkey-dot" style="background:var(--amber)"></span>Direct question</span>
   <span class="pkey-item"><span class="pkey-dot" style="background:var(--coral)"></span>Other (reasons/cause/effect)</span>
+  <span class="pkey-item">💡 Band 7+ ideas: tap to see what to write</span>
 </div>
 
 <div class="grid" id="grid"></div>
+
+<div class="tip-overlay" id="tipOverlay" hidden></div>
+<aside class="tip-panel" id="tipPanel" role="dialog" aria-modal="true" aria-labelledby="tipQ" hidden>
+  <button type="button" class="tip-close" id="tipClose" aria-label="Close">×</button>
+  <div class="tip-kicker">💡 Band 7+ ideas</div>
+  <h3 id="tipQ"></h3>
+  <div id="tipType"></div>
+  <ul id="tipList"></ul>
+  <p class="tip-note">Ideas to build your own answer, not a script to memorise.</p>
+</aside>
 
 <footer>
   Works offline · Print-friendly · Dark mode auto-detects · Dr. Kiranpreet Kaur Makkar · Writing Task 2 essay index
 </footer>
 
+<script src="tips.js"></script>
 <script>
 const DATA = [
   {
@@ -746,6 +794,17 @@ const DATA = [
   },
 ];
 
+
+// ── Band 7+ ideas ──
+const TIPS = window.WRITING_TIPS || {};
+const TIP_LOOKUP = {};
+function escHTML(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function tipBtn(t) {
+  if (!TIPS[t.num]) return '';
+  TIP_LOOKUP[t.num] = t;
+  return `<button type="button" class="tip-btn" data-num="${t.num}" aria-haspopup="dialog">💡 Band 7+ ideas</button>`;
+}
+
 function classifyType(type) {
   const t = (type || '').toLowerCase();
   if (t.includes('agree')) return 'agree';
@@ -798,6 +857,7 @@ function renderGrid(filter, query) {
           <div class="topic-tags">
             <span class="topic-type type-${cls}">${t.type}</span>
             ${t.date ? `<span class="topic-date">${t.date}</span>` : ''}
+            ${tipBtn(t)}
           </div>
         </div>
       </div>`;
@@ -866,6 +926,31 @@ document.getElementById('searchInput').addEventListener('input', e => {
 });
 
 renderGrid('all', '');
+
+const tipPanel = document.getElementById('tipPanel');
+const tipOverlay = document.getElementById('tipOverlay');
+let lastTipBtn = null;
+function openTip(num, btn) {
+  const t = TIP_LOOKUP[num], tip = TIPS[num];
+  if (!t || !tip) return;
+  document.getElementById('tipQ').textContent = t.text;
+  document.getElementById('tipType').innerHTML = `<span class="topic-type type-${classifyType(t.type)} tip-type-tag">${escHTML(t.type)}</span>`;
+  document.getElementById('tipList').innerHTML = tip.map(([k, v]) => `<li><b>${escHTML(k)}:</b> ${escHTML(v)}</li>`).join('');
+  tipPanel.hidden = false; tipOverlay.hidden = false; tipPanel.scrollTop = 0;
+  lastTipBtn = btn; document.getElementById('tipClose').focus();
+}
+function closeTip() {
+  if (tipPanel.hidden) return;
+  tipPanel.hidden = true; tipOverlay.hidden = true;
+  if (lastTipBtn && document.body.contains(lastTipBtn)) lastTipBtn.focus();
+}
+document.getElementById('tipClose').addEventListener('click', closeTip);
+tipOverlay.addEventListener('click', closeTip);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTip(); });
+document.getElementById('grid').addEventListener('click', e => {
+  const btn = e.target.closest('.tip-btn');
+  if (btn) { e.stopPropagation(); openTip(btn.dataset.num, btn); }
+});
 </script>
 </body>
 </html>
