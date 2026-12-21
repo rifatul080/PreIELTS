@@ -289,7 +289,9 @@
     background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 14px 0 0 14px;
     box-shadow: 0 10px 40px rgba(0,0,0,0.3); padding: 22px 22px 18px; overflow-y: auto;
     font-size: 14px; line-height: 1.55; animation: tipSlide .2s ease-out;
+    overscroll-behavior: contain; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   }
+  body.tip-open { overflow: hidden; }
   .tip-panel[hidden], .tip-overlay[hidden] { display: none; }
   .tip-kicker { font-size: 11.5px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .05em; }
   .tip-panel h3 { font-size: 17px; line-height: 1.35; margin: 6px 36px 8px 0; }
@@ -937,16 +939,23 @@ function openTip(num, btn) {
   document.getElementById('tipType').innerHTML = `<span class="topic-type type-${classifyType(t.type)} tip-type-tag">${escHTML(t.type)}</span>`;
   document.getElementById('tipList').innerHTML = tip.map(([k, v]) => `<li><b>${escHTML(k)}:</b> ${escHTML(v)}</li>`).join('');
   tipPanel.hidden = false; tipOverlay.hidden = false; tipPanel.scrollTop = 0;
+  document.body.classList.add('tip-open');
   lastTipBtn = btn; document.getElementById('tipClose').focus();
 }
 function closeTip() {
   if (tipPanel.hidden) return;
   tipPanel.hidden = true; tipOverlay.hidden = true;
+  document.body.classList.remove('tip-open');
   if (lastTipBtn && document.body.contains(lastTipBtn)) lastTipBtn.focus();
 }
 document.getElementById('tipClose').addEventListener('click', closeTip);
 tipOverlay.addEventListener('click', closeTip);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTip(); });
+document.addEventListener('keydown', e => {
+  if (tipPanel.hidden) return;
+  if (e.key === 'Escape') closeTip();
+  // The close button is the only control in the panel, so keep Tab focus inside it while open.
+  else if (e.key === 'Tab') { e.preventDefault(); document.getElementById('tipClose').focus(); }
+});
 document.getElementById('grid').addEventListener('click', e => {
   const btn = e.target.closest('.tip-btn');
   if (btn) { e.stopPropagation(); openTip(btn.dataset.num, btn); }
